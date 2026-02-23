@@ -37,7 +37,35 @@ public class GuessingGame
             }
         } while (guessNumber != yourGuessNumber);
 
-    
-		s.close();
+        // Letter guessing game
+        char guessLetter = (char) (Math.random() * 26 + 'a');
+        char yourGuessLetter;
+        int attempts = 1;
+
+        do {
+            System.out.println("Enter a letter (Attempt #" + attempts++ + "): ");
+            yourGuessLetter = s.next().charAt(0);
+            // If the user has exceeded allowed attempts, reveal the letter and end the game
+            if (attempts > 7 && yourGuessLetter != guessLetter) {
+                System.out.println("Too many attempts. The letter was " + guessLetter + ".");
+                break;
+            }
+
+            if (yourGuessLetter < guessLetter) {
+                System.out.println("Too low! Try again.");
+            } else if (yourGuessLetter > guessLetter) {
+                System.out.println("Too high! Try again.");
+            } else {
+                // correct guess
+                if (attempts <= 5) {
+                    System.out.println("Congratulations! You're a pro. You guessed the letter in " + attempts + " attempts.");
+                } else {
+                    System.out.println("Congratulations! You suck.");
+                }
+                break;
+            }
+        } while (guessLetter != yourGuessLetter);
+
+        s.close();
 	}
 }
